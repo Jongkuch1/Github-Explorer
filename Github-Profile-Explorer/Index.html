@@ -4,67 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GitHub Profile Explorer</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Type a GitHub username to see what languages they write and which projects they have made.">
+  <script>
+    // Set the saved theme before the page is drawn, so it does not flash.
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <header class="app-header">
-      <div class="header-content">
-        <div class="logo">
-          <i class="fab fa-github"></i>
-          <h1>GitHub Profile Explorer</h1>
-        </div>
-        <button id="theme-toggle" class="theme-toggle-btn">
-          <i class="fas fa-moon"></i>
-        </button>
-      </div>
-    </header>
+  <header class="site-header wrap">
+    <p class="logo">GitHub Profile Explorer</p>
+    <button type="button" id="theme-toggle" class="plain-btn">Dark mode</button>
+  </header>
 
-    <main>
-      <div class="search-container">
-        <div class="search-box">
-          <i class="fas fa-search search-icon"></i>
-          <input type="text" id="username-input" placeholder="Search GitHub username..." autocomplete="off">
-          <button id="search-button" class="search-btn">
-            <span>Search</span>
-            <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
+  <main>
+    <form id="search-form" class="search wrap" role="search">
+      <h1><label for="username-input">Whose code do you want to see?</label></h1>
+      <div class="search-box">
+        <input type="text" id="username-input" placeholder="GitHub username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100">
+        <button type="submit" id="search-button">Search</button>
       </div>
+      <p class="examples">Try
+        <button type="button" data-user="Jongkuch1">Jongkuch1</button>
+        <button type="button" data-user="torvalds">torvalds</button>
+        <button type="button" data-user="gaearon">gaearon</button>
+      </p>
+    </form>
 
-      <div id="error-message" class="error-message">
-        <i class="fas fa-exclamation-circle error-icon"></i>
-        <p>User not found. Please try another username.</p>
-      </div>
+    <p id="message" class="message wrap" role="status" hidden></p>
+    <div id="results" hidden>
+      <section id="profile-section" class="profile wrap"></section>
+      <section id="languages-section" aria-labelledby="languages-title"></section>
+      <section id="repos-section" class="repos wrap" aria-labelledby="repos-title"></section>
+    </div>
+  </main>
 
-      <div id="loading-container" class="loading-container">
-        <div class="loading-spinner">
-          <div class="spinner-circle"></div>
-        </div>
-        <p>Fetching GitHub data...</p>
-      </div>
-
-      <div id="profile-section" class="profile-section">
-        <div class="empty-state">
-          <div class="empty-icon">
-            <i class="fas fa-search"></i>
-          </div>
-          <h3>Discover GitHub Profiles</h3>
-          <p>Enter a GitHub username above to view profile details and repositories</p>
-        </div>
-      </div>
-
-      <div id="repos-section" class="repos-section">
-        <!-- Repositories will be inserted here -->
-      </div>
-    </main>
-
-    <footer class="app-footer">
-      <p>Made by <i class=></i> Jongkuch Anyar</p>
-    </footer>
-  </div>
+  <footer class="wrap">
+    <p>&copy; <span id="year">2026</span> Jongkuch Anyar. Not affiliated with GitHub.</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
